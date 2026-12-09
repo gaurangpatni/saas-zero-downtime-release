@@ -1,0 +1,84 @@
+# Stages SwapWithPreview, CompleteSwap (approval), VerifyProduction.
+#
+# Swap with preview is a two-phase swap. Phase 1 (Start Swap With Preview)
+# applies the production slot's settings, including sticky ones, to the
+# staging slot and restarts it there, so the new code is tested with exactly
+# the configuration it will have in production, while customers are still
+# on the old version. Phase 2 (Complete Swap) switches the routing. Nothing
+# restarts at the moment of the switch.
+
+stages:
+  - stage: SwapWithPreview
+    displayName: Swap with preview (phase 1)
+    dependsOn: SmokeStaging
+    pool:
+      vmImage: ubuntu-latest
+    jobs:
+      - job: StartSwap
+        displayName: Start swap with preview, smoke test again
+        steps:
+          - checkout: self
+            persistCredentials: false
+
+          - task: AzureAppServiceManage@0
+            displayName: Start Swap With Preview (staging -> production)
+            inputs:
+              azureSubscription: $(serviceConnection)
+              Action: Start Swap With Preview
+              WebAppName: $(webAppName)
+              ResourceGroupName: $(resourceGroupName)
+              SourceSlot: staging
+              SwapWithProduction: true
+
+          # The staging slot now runs with production's sticky settings,
+          # so it reports slot "production" while still on the staging URL.
+          - template: steps-smoke.yml
+            parameters:
+              url: https://$(webAppName)-staging.azurewebsites.net
+              expectVersion: $(appVersion)
+              expectSlot: production
+              waitReady: 300
+
+  - stage: CompleteSwap
+    displayName: Approve and complete swap
+    dependsOn: SwapWithPreview
+    pool:
+      vmImage: ubuntu-latest
+    jobs:
+      - deployment: CompleteSwap
+        displayName: Complete swap (phase 2)
+        # The approval check is configured on this environment in Azure
+        # DevOps (Pipelines > Environments > casewren-production >
+        # Approvals and checks), not in YAML. The job waits until approved.
+        environment: casewren-production
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureAppServiceManage@0
+                  displayName: Complete Swap
+                  inputs:
+                    azureSubscription: $(serviceConnection)
+                    Action: Complete Swap
+                    WebAppName: $(webAppName)
+                    ResourceGroupName: $(resourceGroupName)
+                    SourceSlot: staging
+                    SwapWithProduction: true
+
+  - stage: VerifyProduction
+    displayName: Post-swap verification
+    dependsOn: CompleteSwap
+    pool:
+      vmImage: ubuntu-latest
+    jobs:
+      - job: Verify
+        displayName: Smoke test production
+        steps:
+          - checkout: self
+            persistCredentials: false
+          - template: steps-smoke.yml
+            parameters:
+              url: https://$(webAppName).azurewebsites.net
+              expectVersion: $(appVersion)
+              expectSlot: production
+              waitReady: 120

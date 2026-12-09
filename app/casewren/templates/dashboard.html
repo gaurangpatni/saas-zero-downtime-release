@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Workspaces{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>Customer workspaces</h1>
+  <p>Every firm on a Casewren plan, newest first.</p>
+</section>
+
+<section class="tiles" aria-label="Totals">
+  <div class="tile"><span class="label">Workspaces</span><span class="value">{{ summary.workspaces }}</span></div>
+  <div class="tile"><span class="label">Seats in use</span><span class="value">{{ summary.seats_used }}</span></div>
+  <div class="tile"><span class="label">Monthly recurring revenue</span><span class="value">{{ summary.monthly_revenue_cents | money }}</span><span class="note">demo data</span></div>
+</section>
+
+<section class="card">
+  <table>
+    <thead><tr><th>Workspace</th><th>Plan</th><th>Seats</th><th class="num">Price / month</th></tr></thead>
+    <tbody>
+    {% for ws in workspaces %}
+      <tr>
+        <td><a href="{{ url_for('casewren.workspace_page', slug=ws.slug) }}">{{ ws.name }}</a><span class="slug">{{ ws.slug }}</span></td>
+        <td><span class="plan plan-{{ ws.plan_code }}">{{ ws.plan_name }}</span></td>
+        <td>
+          {% set pct = (100 * ws.seats_used / ws.seat_limit) | round | int %}
+          <div class="seats"><meter min="0" max="{{ ws.seat_limit }}" value="{{ ws.seats_used }}" high="{{ (ws.seat_limit * 0.9) | int }}">{{ pct }}%</meter><span>{{ ws.seats_used }} / {{ ws.seat_limit }}</span></div>
+        </td>
+        <td class="num">{{ ws.monthly_price_cents | money }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="empty">No workspaces yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

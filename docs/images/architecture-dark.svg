@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t d"><title id="t">Architecture: App Service with production and staging slots on Azure</title><desc id="d">Azure DevOps release pipeline with a workload identity federation service connection packages the app as a zip, deploys it to the staging slot on the Python 3.13 runtime, runs the expand migration against PostgreSQL through a temporary firewall rule, swaps with preview after an approval and swaps back on failure. Both slots run on one Linux App Service plan, use a user-assigned managed identity for Key Vault references, share one PostgreSQL flexible server, and send logs to Log Analytics. Application Insights probes /readyz on both slots. Below, the GitHub Actions stand-in: nginx, blue and green gunicorn processes from the zips, PostgreSQL 17 and k6.</desc><style>.s{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;}.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}@media (prefers-reduced-motion: reduce){.motion{display:none;}}</style><defs><marker id="arrow-2F81F7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2F81F7"/></marker><marker id="arrow-3FB950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3FB950"/></marker><marker id="arrow-7D8590" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7D8590"/></marker><marker id="arrow-A371F7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A371F7"/></marker><marker id="arrow-D29922" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D29922"/></marker></defs><rect width="1200" height="760" rx="14" fill="#0D1117" stroke="#30363D"/><text x="40" y="44" class="s" font-size="12" font-weight="700" fill="#2F81F7" text-anchor="start">ARCHITECTURE · AZURE (TERRAFORM IN INFRA/)</text>
+<text x="40" y="72" class="s" font-size="22" font-weight="700" fill="#E6EDF3" text-anchor="start">One plan, two slots, one database</text>
+<text x="40" y="96" class="s" font-size="13.5" font-weight="400" fill="#7D8590" text-anchor="start">Designed for Azure and validated in CI with mocked providers; not deployed by this repository.</text>
+<rect x="40" y="130" width="230" height="480" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="56" y="156" class="s" font-size="14" font-weight="700" fill="#E6EDF3" text-anchor="start">Azure DevOps pipeline</text>
+<text x="56" y="176" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">service connection: workload</text>
+<text x="56" y="192" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">identity federation, no secret</text>
+<rect x="54" y="210" width="202" height="33" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<rect x="54" y="210" width="5" height="33" rx="2" fill="#2F81F7"/>
+<text x="70" y="231.5" class="m" font-size="12" font-weight="800" fill="#2F81F7" text-anchor="start">1</text>
+<text x="86" y="231.5" class="s" font-size="12.5" font-weight="600" fill="#E6EDF3" text-anchor="start">Test, package zip</text>
+<rect class="motion" x="51" y="207" width="208" height="39" rx="10" fill="none" stroke="#2F81F7" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0001;0.0002;0.1061;0.1141;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<rect x="54" y="253" width="202" height="33" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<rect x="54" y="253" width="5" height="33" rx="2" fill="#3FB950"/>
+<text x="70" y="274.5" class="m" font-size="12" font-weight="800" fill="#3FB950" text-anchor="start">2</text>
+<text x="86" y="274.5" class="s" font-size="12.5" font-weight="600" fill="#E6EDF3" text-anchor="start">Deploy to staging</text>
+<rect class="motion" x="51" y="250" width="208" height="39" rx="10" fill="none" stroke="#3FB950" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.111;0.1111;0.2172;0.2252;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<rect x="54" y="296" width="202" height="33" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<rect x="54" y="296" width="5" height="33" rx="2" fill="#D29922"/>
+<text x="70" y="317.5" class="m" font-size="12" font-weight="800" fill="#D29922" text-anchor="start">3</text>
+<text x="86" y="317.5" class="s" font-size="12.5" font-weight="600" fill="#E6EDF3" text-anchor="start">Expand migration</text>
+<rect class="motion" x="51" y="293" width="208" height="39" rx="10" fill="none" stroke="#D29922" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2221;0.2222;0.3283;0.3363;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<rect x="54" y="339" width="202" height="33" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<rect x="54" y="339" width="5" height="33" rx="2" fill="#3FB950"/>
+<text x="70" y="360.5" class="m" font-size="12" font-weight="800" fill="#3FB950" text-anchor="start">4</text>
+<text x="86" y="360.5" class="s" font-size="12.5" font-weight="600" fill="#E6EDF3" text-anchor="start">Smoke test staging</text>
+<rect class="motion" x="51" y="336" width="208" height="39" rx="10" fill="none" stroke="#3FB950" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3332;0.3333;0.4394;0.4474;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<rect x="54" y="382" width="202" height="33" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<rect x="54" y="382" width="5" height="33" rx="2" fill="#A371F7"/>
+<text x="70" y="403.5" class="m" font-size="12" font-weight="800" fill="#A371F7" text-anchor="start">5</text>
+<text x="86" y="403.5" class="s" font-size="12.5" font-weight="600" fill="#E6EDF3" text-anchor="start">Swap with preview</text>
+<rect class="motion" x="51" y="379" width="208" height="39" rx="10" fill="none" stroke="#A371F7" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4443;0.4444;0.5506;0.5586;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<rect x="54" y="425" width="202" height="33" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<rect x="54" y="425" width="5" height="33" rx="2" fill="#D29922"/>
+<text x="70" y="446.5" class="m" font-size="12" font-weight="800" fill="#D29922" text-anchor="start">6</text>
+<g transform="translate(86,432) scale(0.75)" fill="none" stroke="#D29922" stroke-width="1.8"><rect x="2" y="10" width="18" height="13" rx="2"/><path d="M6 10 V6 C6 1 16 1 16 6 V10"/><circle cx="11" cy="16.5" r="1.6" fill="#D29922"/></g>
+<text x="108" y="446.5" class="s" font-size="12.5" font-weight="600" fill="#E6EDF3" text-anchor="start">Approval</text>
+<rect class="motion" x="51" y="422" width="208" height="39" rx="10" fill="none" stroke="#D29922" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5555;0.5556;0.6617;0.6697;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<rect x="54" y="468" width="202" height="33" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<rect x="54" y="468" width="5" height="33" rx="2" fill="#A371F7"/>
+<text x="70" y="489.5" class="m" font-size="12" font-weight="800" fill="#A371F7" text-anchor="start">7</text>
+<text x="86" y="489.5" class="s" font-size="12.5" font-weight="600" fill="#E6EDF3" text-anchor="start">Complete swap</text>
+<rect class="motion" x="51" y="465" width="208" height="39" rx="10" fill="none" stroke="#A371F7" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6666;0.6667;0.7728;0.7808;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<rect x="54" y="511" width="202" height="33" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<rect x="54" y="511" width="5" height="33" rx="2" fill="#3FB950"/>
+<text x="70" y="532.5" class="m" font-size="12" font-weight="800" fill="#3FB950" text-anchor="start">8</text>
+<text x="86" y="532.5" class="s" font-size="12.5" font-weight="600" fill="#E6EDF3" text-anchor="start">Verify production</text>
+<rect class="motion" x="51" y="508" width="208" height="39" rx="10" fill="none" stroke="#3FB950" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7777;0.7778;0.8839;0.8919;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<rect x="54" y="554" width="202" height="33" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<rect x="54" y="554" width="5" height="33" rx="2" fill="#F85149"/>
+<text x="70" y="575.5" class="m" font-size="12" font-weight="800" fill="#F85149" text-anchor="start">9</text>
+<text x="86" y="575.5" class="s" font-size="12.5" font-weight="600" fill="#E6EDF3" text-anchor="start">Cancel / swap back</text>
+<rect class="motion" x="51" y="551" width="208" height="39" rx="10" fill="none" stroke="#F85149" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8888;0.8889;0.995;0.9999;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<path d="M270 370 H298" fill="none" stroke="#7D8590" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrow-7D8590)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="362" class="m" font-size="10.5" font-weight="400" fill="#7D8590" text-anchor="start">ARM</text>
+<rect x="300" y="120" width="860" height="490" rx="10" fill="#0D1117" stroke="#2F81F7" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="316" y="144" class="s" font-size="13" font-weight="700" fill="#2F81F7" text-anchor="start">Resource group rg-casewren-&lt;env&gt;</text>
+<g class="motion"><circle r="3.5" fill="#2F81F7"><animateMotion dur="1.6s" begin="0s" repeatCount="indefinite" path="M628 178 V330"/></circle><circle r="7.700000000000001" fill="#2F81F7" opacity="0.18"><animateMotion dur="1.6s" begin="0s" repeatCount="indefinite" path="M628 178 V330"/></circle></g>
+<g class="motion"><circle r="3.5" fill="#2F81F7"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite" path="M628 178 V330"/></circle><circle r="7.700000000000001" fill="#2F81F7" opacity="0.18"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite" path="M628 178 V330"/></circle></g>
+<g transform="translate(550,154) scale(0.85)" fill="none" stroke="#E6EDF3" stroke-width="1.8"><circle cx="10" cy="8" r="4.5"/><path d="M1 25 C1 17 19 17 19 25"/><circle cx="22" cy="9" r="3.6"/><path d="M21 15.5 C26 15.5 29 18 29 24"/></g>
+<text x="582" y="172" class="s" font-size="12" font-weight="400" fill="#7D8590" text-anchor="start">customers → production URL (HTTPS only, TLS 1.3)</text>
+<path d="M628 182 V208" fill="none" stroke="#7D8590" stroke-width="1.6" marker-end="url(#arrow-7D8590)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="324" y="210" width="172" height="72" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<g transform="translate(336,221) scale(0.8)" fill="none" stroke="#A371F7" stroke-width="1.8"><rect x="1" y="3" width="26" height="20" rx="3"/><circle cx="9" cy="11" r="3"/><path d="M4 19 C4 15 14 15 14 19 M17 9 H24 M17 13 H24 M17 17 H22"/></g>
+<text x="368" y="236" class="s" font-size="12.5" font-weight="700" fill="#E6EDF3" text-anchor="start">Managed identity</text>
+<text x="336" y="257" class="s" font-size="10.5" font-weight="400" fill="#7D8590" text-anchor="start">user-assigned, both slots</text>
+<path d="M496 246 H518" fill="none" stroke="#A371F7" stroke-width="1.3" marker-end="url(#arrow-A371F7)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="324" y="302" width="172" height="72" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<g transform="translate(336,313) scale(0.8)" fill="none" stroke="#2F81F7" stroke-width="1.8" stroke-linejoin="round"><path d="M13 1 L25 7 V19 L13 25 L1 19 V7 Z"/><path d="M1 7 L13 13 L25 7 M13 13 V25"/></g>
+<text x="368" y="328" class="s" font-size="12.5" font-weight="700" fill="#E6EDF3" text-anchor="start">Python runtime</text>
+<text x="336" y="349" class="s" font-size="10.5" font-weight="400" fill="#7D8590" text-anchor="start">3.13 · zip deploy</text>
+<text x="336" y="365" class="s" font-size="10.5" font-weight="600" fill="#D29922" text-anchor="start">pipeline 2: deploy zip</text>
+<path d="M496 338 H518" fill="none" stroke="#2F81F7" stroke-width="1.3" marker-end="url(#arrow-2F81F7)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="324" y="394" width="172" height="72" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<g transform="translate(336,405) scale(0.8)" fill="none" stroke="#D29922" stroke-width="1.8"><circle cx="7" cy="12" r="5.5"/><path d="M12.5 12 H25 M21 12 V17 M25 12 V16"/></g>
+<text x="368" y="420" class="s" font-size="12.5" font-weight="700" fill="#E6EDF3" text-anchor="start">Key Vault (RBAC)</text>
+<text x="336" y="441" class="m" font-size="10.5" font-weight="400" fill="#7D8590" text-anchor="start">secret database-url</text>
+<text x="336" y="457" class="s" font-size="10.5" font-weight="600" fill="#D29922" text-anchor="start">pipeline 3: read secret</text>
+<path d="M496 430 H518" fill="none" stroke="#D29922" stroke-width="1.3" marker-end="url(#arrow-D29922)" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="motion"><circle r="3" fill="#D29922"><animateMotion dur="1.8s" begin="0s" repeatCount="indefinite" path="M496 430 H520"/></circle><circle r="6.6000000000000005" fill="#D29922" opacity="0.18"><animateMotion dur="1.8s" begin="0s" repeatCount="indefinite" path="M496 430 H520"/></circle></g>
+<g class="motion"><circle r="3" fill="#2F81F7"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite" path="M496 338 H520"/></circle><circle r="6.6000000000000005" fill="#2F81F7" opacity="0.18"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite" path="M496 338 H520"/></circle></g>
+<rect x="520" y="210" width="400" height="236" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="536" y="236" class="s" font-size="13.5" font-weight="700" fill="#E6EDF3" text-anchor="start">App Service plan · Linux · P0v3</text>
+<text x="536" y="255" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">health check /healthz · swap warm-up /readyz</text>
+<rect x="536" y="270" width="176" height="160" rx="10" fill="#2F81F7" fill-opacity="0.160" stroke="#2F81F7" stroke-width="1.4"/>
+<g transform="translate(548,283) scale(0.8)" fill="none" stroke="#2F81F7" stroke-width="1.8" stroke-linejoin="round"><path d="M13 1 L25 7 V19 L13 25 L1 19 V7 Z"/><path d="M1 7 L13 13 L25 7 M13 13 V25"/></g>
+<text x="578" y="300" class="s" font-size="13" font-weight="700" fill="#2F81F7" text-anchor="start">production slot</text>
+<text x="548" y="324" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">serves customers</text>
+<text x="548" y="348" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">sticky settings:</text>
+<text x="548" y="365" class="m" font-size="10.5" font-weight="400" fill="#E6EDF3" text-anchor="start">SLOT_NAME=production</text>
+<text x="548" y="381" class="m" font-size="10.5" font-weight="400" fill="#E6EDF3" text-anchor="start">PUBLIC_BASE_URL</text>
+<text x="548" y="413" class="s" font-size="10.5" font-weight="600" fill="#D29922" text-anchor="start">pipeline 7 8 9</text>
+<rect x="728" y="270" width="176" height="160" rx="10" fill="#3FB950" fill-opacity="0.160" stroke="#3FB950" stroke-width="1.4"/>
+<g transform="translate(740,283) scale(0.8)" fill="none" stroke="#3FB950" stroke-width="1.8" stroke-linejoin="round"><path d="M13 1 L25 7 V19 L13 25 L1 19 V7 Z"/><path d="M1 7 L13 13 L25 7 M13 13 V25"/></g>
+<text x="770" y="300" class="s" font-size="13" font-weight="700" fill="#3FB950" text-anchor="start">staging slot</text>
+<text x="740" y="324" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">next release, preview</text>
+<text x="740" y="348" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">sticky settings:</text>
+<text x="740" y="365" class="m" font-size="10.5" font-weight="400" fill="#E6EDF3" text-anchor="start">SLOT_NAME=staging</text>
+<text x="740" y="381" class="m" font-size="10.5" font-weight="400" fill="#E6EDF3" text-anchor="start">PUBLIC_BASE_URL</text>
+<text x="740" y="413" class="s" font-size="10.5" font-weight="600" fill="#D29922" text-anchor="start">pipeline 2 4 5</text>
+<g transform="translate(711,338) scale(0.7)" fill="none" stroke="#A371F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8 H21 L16 3 M21 16 H3 L8 21"/></g>
+<g class="motion"><circle r="3" fill="#2F81F7"><animateMotion dur="1.4s" begin="0s" repeatCount="indefinite" path="M628 430 V486"/></circle><circle r="6.6000000000000005" fill="#2F81F7" opacity="0.18"><animateMotion dur="1.4s" begin="0s" repeatCount="indefinite" path="M628 430 V486"/></circle></g>
+<rect x="540" y="486" width="360" height="106" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<g transform="translate(554,500) scale(0.9)" fill="none" stroke="#D29922" stroke-width="1.8"><ellipse cx="12" cy="5" rx="10" ry="4"/><path d="M2 5 V21 C2 26 22 26 22 21 V5 M2 13 C2 18 22 18 22 13"/></g>
+<text x="586" y="516" class="s" font-size="13" font-weight="700" fill="#E6EDF3" text-anchor="start">PostgreSQL flexible server 17</text>
+<text x="554" y="542" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">shared by both slots · TLS required</text>
+<text x="554" y="561" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">admin password write-only, never in state</text>
+<text x="554" y="581" class="s" font-size="10.5" font-weight="600" fill="#D29922" text-anchor="start">pipeline 3: migrate via a temporary firewall rule</text>
+<path d="M628 446 V484" fill="none" stroke="#7D8590" stroke-width="1.3" marker-end="url(#arrow-7D8590)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M820 446 V484" fill="none" stroke="#7D8590" stroke-width="1.3" marker-end="url(#arrow-7D8590)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="944" y="210" width="192" height="110" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<g transform="translate(956,222) scale(0.8)" fill="none" stroke="#3FB950" stroke-width="1.8"><rect x="1" y="1" width="24" height="24" rx="3"/><path d="M6 19 V13 M11 19 V8 M16 19 V11 M21 19 V6"/></g>
+<text x="988" y="238" class="s" font-size="12.5" font-weight="700" fill="#E6EDF3" text-anchor="start">Log Analytics</text>
+<text x="956" y="266" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">HTTP + console logs of</text>
+<text x="956" y="282" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">both slots, PG logs</text>
+<text x="956" y="304" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">daily cap 1 GB</text>
+<rect x="944" y="338" width="192" height="128" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<g transform="translate(956,350) scale(0.8)" fill="none" stroke="#A371F7" stroke-width="1.8"><rect x="1" y="1" width="24" height="24" rx="3"/><path d="M6 19 V13 M11 19 V8 M16 19 V11 M21 19 V6"/></g>
+<text x="988" y="366" class="s" font-size="12.5" font-weight="700" fill="#E6EDF3" text-anchor="start">Application Insights</text>
+<text x="956" y="392" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">availability tests:</text>
+<text x="956" y="408" class="m" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">/readyz, both slots</text>
+<text x="956" y="432" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">alerts: probe fails,</text>
+<text x="956" y="448" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">production 5xx</text>
+<path d="M920 265 H942" fill="none" stroke="#3FB950" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#arrow-3FB950)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1040 320 V336" fill="none" stroke="#A371F7" stroke-width="1.2" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="630" width="1120" height="108" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="56" y="656" class="s" font-size="13.5" font-weight="700" fill="#E6EDF3" text-anchor="start">GitHub Actions stand-in (runs on every pull request, no Azure)</text>
+<rect x="56" y="672" width="168" height="50" rx="8" fill="#A371F7" fill-opacity="0.128" stroke="#A371F7" stroke-width="1.4"/>
+<text x="68" y="692" class="m" font-size="12.5" font-weight="700" fill="#A371F7" text-anchor="start">k6</text>
+<text x="68" y="711" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">40 req/s</text>
+<rect x="238" y="672" width="168" height="50" rx="8" fill="#A371F7" fill-opacity="0.128" stroke="#A371F7" stroke-width="1.4"/>
+<text x="250" y="692" class="m" font-size="12.5" font-weight="700" fill="#A371F7" text-anchor="start">nginx :8080</text>
+<text x="250" y="711" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">live → blue/green</text>
+<rect x="420" y="672" width="168" height="50" rx="8" fill="#A371F7" fill-opacity="0.128" stroke="#A371F7" stroke-width="1.4"/>
+<text x="432" y="692" class="m" font-size="12.5" font-weight="700" fill="#A371F7" text-anchor="start">nginx :8090</text>
+<text x="432" y="711" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">preview → idle colour</text>
+<rect x="602" y="672" width="168" height="50" rx="8" fill="#2F81F7" fill-opacity="0.128" stroke="#2F81F7" stroke-width="1.4"/>
+<text x="614" y="692" class="m" font-size="12.5" font-weight="700" fill="#2F81F7" text-anchor="start">blue 1.4.0</text>
+<text x="614" y="711" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">zip, gunicorn :8081</text>
+<rect x="784" y="672" width="168" height="50" rx="8" fill="#3FB950" fill-opacity="0.128" stroke="#3FB950" stroke-width="1.4"/>
+<text x="796" y="692" class="m" font-size="12.5" font-weight="700" fill="#3FB950" text-anchor="start">green 1.5.0</text>
+<text x="796" y="711" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">zip, gunicorn :8082</text>
+<rect x="966" y="672" width="168" height="50" rx="8" fill="#D29922" fill-opacity="0.128" stroke="#D29922" stroke-width="1.4"/>
+<text x="978" y="692" class="m" font-size="12.5" font-weight="700" fill="#D29922" text-anchor="start">PostgreSQL 17</text>
+<text x="978" y="711" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">process on the runner</text></svg>

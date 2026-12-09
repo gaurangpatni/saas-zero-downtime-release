@@ -1,0 +1,45 @@
+# Look at the slot state, then cancel a pending swap with preview or, if
+# allowed, swap the slots back. `targetSwapSlot` on the staging slot is set
+# only while a swap with preview is pending.
+
+parameters:
+  - name: allowSwap
+    type: boolean
+    default: true
+
+steps:
+  - task: AzureCLI@2
+    displayName: Is a swap with preview pending?
+    inputs:
+      azureSubscription: $(serviceConnection)
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        set -euo pipefail
+        target="$(az webapp show --resource-group "$(resourceGroupName)" --name "$(webAppName)" \
+          --slot staging --query targetSwapSlot --output tsv)"
+        if [ -n "$target" ]; then pending=true; else pending=false; fi
+        echo "targetSwapSlot='${target}' -> swap with preview pending: ${pending}"
+        echo "##vso[task.setvariable variable=swapPending]${pending}"
+
+  - task: AzureAppServiceManage@0
+    displayName: Cancel Swap (production never changed)
+    condition: and(succeeded(), eq(variables.swapPending, 'true'))
+    inputs:
+      azureSubscription: $(serviceConnection)
+      Action: Cancel Swap
+      WebAppName: $(webAppName)
+      ResourceGroupName: $(resourceGroupName)
+      Slot: staging
+
+  - ${{ if eq(parameters.allowSwap, true) }}:
+      - task: AzureAppServiceManage@0
+        displayName: Swap Slots back (previous version to production)
+        condition: and(succeeded(), eq(variables.swapPending, 'false'))
+        inputs:
+          azureSubscription: $(serviceConnection)
+          Action: Swap Slots
+          WebAppName: $(webAppName)
+          ResourceGroupName: $(resourceGroupName)
+          SourceSlot: staging
+          SwapWithProduction: true

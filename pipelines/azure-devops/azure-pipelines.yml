@@ -1,0 +1,68 @@
+# Azure Pipelines release for Casewren: zero-downtime release with an App
+# Service staging slot, swap with preview, an approval, and swap-back.
+#
+# NOT executed by this repository's CI. GitHub Actions proves the same
+# release pattern locally (scripts/release-test.sh) on every pull request;
+# this file is checked there for valid YAML, resolvable templates and known
+# task inputs (scripts/check_pipelines.py) and scanned by Checkov.
+# docs/RUNBOOK.md part C sets it up in a new Azure DevOps project.
+#
+#   Build            unit tests, zip package (casewren-<version>.zip), publish artifact
+#   DeployStaging    the package to the "staging" slot (production untouched)
+#   MigrateExpand    expand-only database migration (0004 contract held back)
+#   SmokeStaging     read-only smoke test against the staging slot
+#   SwapWithPreview  production settings applied to staging, warm-up, smoke test again
+#   CompleteSwap     waits for approval on the "casewren-production" environment, then swaps
+#   VerifyProduction smoke test against production
+#   CancelSwap       swap started but not completed (failed check, rejected
+#                    approval): cancel the preview; production never changed
+#   SwapBack         swap completed but verification failed: swap the slots back.
+#                    Also runnable on its own (action: swap-back).
+#
+# Run "action: swap-back" from "Run pipeline" to roll back a release that
+# was completed earlier (for example after an alert): only the SwapBack stage runs.
+
+trigger:
+  branches:
+    include: [main]
+
+pr: none
+
+parameters:
+  - name: action
+    displayName: What to run
+    type: string
+    default: release
+    values:
+      - release
+      - swap-back
+  # Which release to build. Both come from this repository (docs/adr/0005);
+  # the runbook releases 1.4.0 first, then 1.5.0, then swaps back.
+  - name: appVersion
+    displayName: Release version (APP_VERSION)
+    type: string
+    default: "1.5.0"
+    values:
+      - "1.4.0"
+      - "1.5.0"
+
+variables:
+  # Created in Pipelines > Library (runbook C5), values from `terraform output`:
+  # resourceGroupName, webAppName, keyVaultName, postgresServerName
+  - group: casewren-release
+  - name: serviceConnection # Azure Resource Manager, workload identity federation (runbook C3)
+    value: casewren-azure
+  - name: appVersion
+    value: ${{ parameters.appVersion }}
+  - name: packageFile # built once in Build; every later stage uses this exact file
+    value: casewren-${{ parameters.appVersion }}.zip
+
+stages:
+  - ${{ if eq(parameters.action, 'release') }}:
+      - template: templates/stages-build.yml
+      - template: templates/stages-staging.yml
+      - template: templates/stages-swap.yml
+
+  - template: templates/stages-rollback.yml
+    parameters:
+      manual: ${{ eq(parameters.action, 'swap-back') }}

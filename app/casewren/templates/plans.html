@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Plans{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>Plans</h1>
+  <p>Billed monthly per workspace. Seats can be added at any time.</p>
+</section>
+<section class="plans">
+  {% for p in plans %}
+  <article class="card plan-card plan-{{ p.code }}">
+    <h2>{{ p.name }}</h2>
+    <p class="price">{{ p.monthly_price_cents | money }}<span>/ month</span></p>
+    <p>Up to {{ p.seat_limit }} seats</p>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

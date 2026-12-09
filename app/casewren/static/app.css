@@ -1,0 +1,94 @@
+/* Casewren UI. Plain CSS, no framework. */
+:root {
+  --paper: #f6f4ef;
+  --card: #ffffff;
+  --ink: #1f2a37;
+  --muted: #5d6673;
+  --line: #e2ddd2;
+  --pine: #2f5d50;
+  --pine-soft: #e3eee9;
+  --amber: #b8692d;
+  --amber-soft: #f6e8db;
+  --slate-soft: #e8ebf0;
+  --radius: 12px;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--pine); text-underline-offset: 3px; }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9em; }
+
+.topbar {
+  display: flex; align-items: center; gap: 2rem;
+  padding: 0.9rem 2rem; background: var(--ink); color: #fff;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; }
+.mark { width: 30px; height: 30px; }
+.mark rect { fill: var(--pine); }
+.mark path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+.mark circle { fill: var(--amber); }
+.topbar nav { display: flex; gap: 1.25rem; }
+.topbar nav a { color: #cfd6df; text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.topbar nav a[aria-current="page"], .topbar nav a:hover { color: #fff; border-bottom-color: var(--amber); }
+.release {
+  margin-left: auto; font: 600 0.8rem/1 ui-monospace, Menlo, Consolas, monospace;
+  background: #2b3848; border: 1px solid #3c4b5e; border-radius: 999px; padding: 0.4rem 0.75rem;
+}
+.release .slot { color: #9fd3bf; margin-left: 0.35rem; }
+
+main { width: 100%; max-width: 1040px; margin: 0 auto; padding: 2rem; flex: 1; }
+.intro h1 { margin: 0 0 0.25rem; font-size: 1.7rem; }
+.intro p { margin: 0 0 1.5rem; color: var(--muted); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.tile .label { color: var(--muted); font-size: 0.85rem; }
+.tile .value { font-size: 1.7rem; font-weight: 700; }
+.tile .note { color: var(--muted); font-size: 0.75rem; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 0.4rem 0.5rem 0.7rem; border-bottom: 1px solid var(--line); }
+td { padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td a { font-weight: 600; text-decoration: none; }
+td a:hover { text-decoration: underline; }
+.slug { display: block; color: var(--muted); font: 0.78rem ui-monospace, Menlo, Consolas, monospace; margin-top: 0.15rem; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); text-align: center; padding: 2rem; }
+
+.plan { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--slate-soft); }
+.plan-team { background: var(--pine-soft); color: var(--pine); }
+.plan-firm { background: var(--amber-soft); color: #8a4a19; }
+
+.seats { display: flex; align-items: center; gap: 0.6rem; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+meter { width: 110px; height: 0.55rem; }
+
+.crumbs { color: var(--muted); margin: 0 0 1rem; }
+.detail h1 { margin-top: 0; }
+.detail dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; margin: 0; }
+.detail dt { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.detail dd { margin: 0.3rem 0 0; }
+
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.plan-card h2 { margin: 0; font-size: 1.1rem; }
+.plan-card .price { font-size: 2rem; font-weight: 700; margin: 0.6rem 0 0.2rem; }
+.plan-card .price span { font-size: 0.9rem; color: var(--muted); font-weight: 400; margin-left: 0.3rem; }
+.plan-card.plan-team { border-top: 4px solid var(--pine); }
+.plan-card.plan-firm { border-top: 4px solid var(--amber); }
+
+.error { text-align: center; padding: 3rem 1.5rem; }
+.error .code { font: 700 3rem/1 ui-monospace, Menlo, Consolas, monospace; color: var(--amber); margin: 0; }
+
+footer { color: var(--muted); font-size: 0.8rem; text-align: center; padding: 1.5rem 2rem 2rem; }
+
+@media (max-width: 720px) {
+  .topbar { flex-wrap: wrap; gap: 1rem; padding: 0.9rem 1rem; }
+  main { padding: 1.25rem 1rem; }
+  .tiles, .plans, .detail dl { grid-template-columns: 1fr; }
+  meter { width: 70px; }
+}

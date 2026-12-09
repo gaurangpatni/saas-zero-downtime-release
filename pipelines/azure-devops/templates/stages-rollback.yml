@@ -1,0 +1,68 @@
+# Rollback stages. The database needs no rollback: a release only expands
+# the schema, so the previous version still works against it (docs/adr/0002).
+# No approval: going back to the known-good version must not wait for a person.
+#
+# Release run (manual = false), decided by what already happened:
+#   CancelSwap  swap with preview started, swap not completed (a failed check
+#               or a rejected approval): Cancel Swap. Production never changed.
+#   SwapBack    swap completed, post-swap verification failed: Swap Slots
+#               again. The previous version is still running in staging.
+# Run with action "swap-back" (manual = true): only SwapBack runs, and it
+# cancels instead if a swap with preview is still pending.
+
+parameters:
+  - name: manual
+    type: boolean
+    default: false
+
+stages:
+  - ${{ if eq(parameters.manual, false) }}:
+      - stage: CancelSwap
+        displayName: Cancel swap with preview
+        dependsOn: [SwapWithPreview, CompleteSwap]
+        condition: >-
+          and(
+            not(canceled()),
+            in(dependencies.SwapWithPreview.result, 'Succeeded', 'SucceededWithIssues', 'Failed'),
+            ne(dependencies.CompleteSwap.result, 'Succeeded')
+          )
+        pool:
+          vmImage: ubuntu-latest
+        jobs:
+          - job: Cancel
+            displayName: Cancel the pending swap
+            steps:
+              - checkout: none
+              - template: steps-rollback.yml
+                parameters:
+                  allowSwap: false
+
+  - stage: SwapBack
+    displayName: Swap back (rollback)
+    ${{ if eq(parameters.manual, true) }}:
+      dependsOn: []
+    ${{ else }}:
+      dependsOn: [CompleteSwap, VerifyProduction]
+      condition: >-
+        and(
+          not(canceled()),
+          eq(dependencies.CompleteSwap.result, 'Succeeded'),
+          ne(dependencies.VerifyProduction.result, 'Succeeded')
+        )
+    pool:
+      vmImage: ubuntu-latest
+    jobs:
+      - job: SwapBack
+        displayName: Previous version back to production
+        steps:
+          - checkout: self
+            persistCredentials: false
+          - template: steps-rollback.yml
+            parameters:
+              allowSwap: true
+          - template: steps-smoke.yml
+            parameters:
+              url: https://$(webAppName).azurewebsites.net
+              rejectVersion: $(appVersion)
+              expectSlot: production
+              waitReady: 180

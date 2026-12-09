@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="t d"><title id="t">Current state: every release takes Casewren offline for paying customers</title><desc id="d">Scenario. A legal-services company sells Casewren, a subscription workspace for law firms. To release, the team puts up a maintenance page, stops the app, migrates the database and starts the new version. During that window customers who are signed in are cut off and active sessions drop to zero. If the new version is broken, rolling back means restoring a database backup and redeploying the old build.</desc><style>.s{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;}.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}@media (prefers-reduced-motion: reduce){.motion{display:none;}}</style><defs><marker id="arrow-7D8590" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7D8590"/></marker></defs><rect width="1200" height="700" rx="14" fill="#0D1117" stroke="#30363D"/><text x="40" y="44" class="s" font-size="12" font-weight="700" fill="#2F81F7" text-anchor="start">SCENARIO · TODAY</text>
+<text x="40" y="72" class="s" font-size="22" font-weight="700" fill="#E6EDF3" text-anchor="start">Every release takes the product offline for paying customers</text>
+<text x="40" y="96" class="s" font-size="13.5" font-weight="400" fill="#7D8590" text-anchor="start">Casewren, a subscription workspace for law firms. Releases happen in a night-time maintenance window.</text>
+<rect x="40" y="124" width="560" height="300" rx="10" fill="#F6F4EF" stroke="#30363D"/>
+<path d="M40 134 a10 10 0 0 1 10 -10 H590 a10 10 0 0 1 10 10 V150 H40 Z" fill="#E4E1DA"/>
+<circle cx="54" cy="137" r="4" fill="#E0645C"/>
+<circle cx="67" cy="137" r="4" fill="#E5B04A"/>
+<circle cx="80" cy="137" r="4" fill="#6BBF6A"/>
+<rect x="100" y="130" width="480" height="15" rx="7.5" fill="#FFFFFF"/>
+<text x="110" y="141.5" class="m" font-size="10" font-weight="400" fill="#59636E" text-anchor="start">app.casewren.example/workspaces</text>
+<rect x="40" y="150" width="560" height="34" fill="#1F2A37"/>
+<g transform="translate(52,155) scale(0.75)"><rect x="1" y="1" width="30" height="30" rx="9" fill="#2F5D50"/><path d="M22 11.5a7 7 0 1 0 0 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="22.5" cy="16" r="2" fill="#B8692D"/></g>
+<text x="82" y="172" class="s" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start">Casewren</text>
+<text x="160" y="172" class="s" font-size="11" font-weight="400" fill="#CFD6DF" text-anchor="start">Workspaces</text>
+<text x="232" y="172" class="s" font-size="11" font-weight="400" fill="#CFD6DF" text-anchor="start">Plans</text>
+<rect x="450" y="158" width="138" height="18" rx="9" fill="#2B3848" stroke="#3C4B5E"/>
+<text x="458" y="171" class="m" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="start">v1.4.0</text>
+<text x="508" y="171" class="m" font-size="10" font-weight="600" fill="#9FD3BF" text-anchor="start">production</text>
+<rect x="41" y="184" width="558" height="239" fill="#F6F4EF"/>
+<g transform="translate(294.0,218)"><rect width="52" height="52" rx="14" fill="#B8692D" fill-opacity="0.15" stroke="#B8692D" stroke-width="1.6"/></g>
+<g transform="translate(307.0,231) scale(1.1)" fill="none" stroke="#B8692D" stroke-width="1.8" stroke-linejoin="round"><path d="M15 3 A6 6 0 0 0 9.5 11 L2 18.5 L5.5 22 L13 14.5 A6 6 0 0 0 21 9 L17.5 12.5 L13.5 10.5 L11.5 6.5 Z"/></g>
+<text x="320.0" y="302" class="m" font-size="12" font-weight="700" fill="#B8692D" text-anchor="middle">503  Service unavailable</text>
+<text x="320.0" y="330" class="s" font-size="17" font-weight="700" fill="#1F2A37" text-anchor="middle">Casewren is down for scheduled maintenance</text>
+<text x="320.0" y="354" class="s" font-size="12" font-weight="400" fill="#5D6673" text-anchor="middle">We are installing an update. Unsaved work may be lost.</text>
+<text x="320.0" y="374" class="s" font-size="12" font-weight="400" fill="#5D6673" text-anchor="middle">Please try again later.</text>
+<g class="motion">
+<animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.299;0.3;0.74;0.741;1" dur="12.0s" repeatCount="indefinite"/>
+<rect x="41" y="184" width="558" height="239" fill="#F6F4EF"/>
+<text x="56" y="210" class="s" font-size="14" font-weight="700" fill="#1F2A37" text-anchor="start">Customer workspaces</text>
+<rect x="56.0" y="222" width="170.7" height="44" rx="6" fill="#FFFFFF" stroke="#E2DDD2"/>
+<text x="66.0" y="238" class="s" font-size="9" font-weight="400" fill="#5D6673" text-anchor="start">Workspaces</text>
+<text x="66.0" y="258" class="s" font-size="15" font-weight="700" fill="#1F2A37" text-anchor="start">6</text>
+<rect x="234.7" y="222" width="170.7" height="44" rx="6" fill="#FFFFFF" stroke="#E2DDD2"/>
+<text x="244.66666666666666" y="238" class="s" font-size="9" font-weight="400" fill="#5D6673" text-anchor="start">Seats in use</text>
+<text x="244.66666666666666" y="258" class="s" font-size="15" font-weight="700" fill="#1F2A37" text-anchor="start">152</text>
+<rect x="413.3" y="222" width="170.7" height="44" rx="6" fill="#FFFFFF" stroke="#E2DDD2"/>
+<text x="423.3333333333333" y="238" class="s" font-size="9" font-weight="400" fill="#5D6673" text-anchor="start">MRR (demo)</text>
+<text x="423.3333333333333" y="258" class="s" font-size="15" font-weight="700" fill="#1F2A37" text-anchor="start">$1,226</text>
+<rect x="56" y="276" width="528" height="114" rx="6" fill="#FFFFFF" stroke="#E2DDD2"/>
+<text x="68" y="296" class="s" font-size="10.5" font-weight="600" fill="#2F5D50" text-anchor="start">Alder Street Legal</text>
+<rect x="410" y="285" width="46" height="15" rx="7.5" fill="#2F5D50" fill-opacity="0.14"/>
+<text x="433" y="296" class="s" font-size="9" font-weight="600" fill="#2F5D50" text-anchor="middle">Team</text>
+<rect x="470" y="289" width="90" height="6" rx="3" fill="#E8EBF0"/>
+<rect x="470" y="289" width="65" height="6" rx="3" fill="#2F5D50"/>
+<text x="68" y="322" class="s" font-size="10.5" font-weight="600" fill="#2F5D50" text-anchor="start">Marlow Claims Group</text>
+<rect x="410" y="311" width="46" height="15" rx="7.5" fill="#B8692D" fill-opacity="0.14"/>
+<text x="433" y="322" class="s" font-size="9" font-weight="600" fill="#B8692D" text-anchor="middle">Firm</text>
+<rect x="470" y="315" width="90" height="6" rx="3" fill="#E8EBF0"/>
+<rect x="470" y="315" width="58" height="6" rx="3" fill="#2F5D50"/>
+<text x="68" y="348" class="s" font-size="10.5" font-weight="600" fill="#2F5D50" text-anchor="start">Northgate Settlement Services</text>
+<rect x="410" y="337" width="46" height="15" rx="7.5" fill="#2F5D50" fill-opacity="0.14"/>
+<text x="433" y="348" class="s" font-size="9" font-weight="600" fill="#2F5D50" text-anchor="middle">Team</text>
+<rect x="470" y="341" width="90" height="6" rx="3" fill="#E8EBF0"/>
+<rect x="470" y="341" width="79" height="6" rx="3" fill="#2F5D50"/>
+<text x="68" y="374" class="s" font-size="10.5" font-weight="600" fill="#2F5D50" text-anchor="start">Riverside Trial Partners</text>
+<rect x="410" y="363" width="46" height="15" rx="7.5" fill="#5D6673" fill-opacity="0.14"/>
+<text x="433" y="374" class="s" font-size="9" font-weight="600" fill="#5D6673" text-anchor="middle">Starter</text>
+<rect x="470" y="367" width="90" height="6" rx="3" fill="#E8EBF0"/>
+<rect x="470" y="367" width="72" height="6" rx="3" fill="#2F5D50"/>
+</g>
+<g class="motion"><path d="M0 0 L0 14 L4 10 L7 16 L9 15 L6 9 L11 9 Z" fill="#1F2A37" stroke="#fff" stroke-width="0.8"><animateMotion dur="12.0s" repeatCount="indefinite" path="M190 334 L160 296 L340 344 L370 374 L200 324" keyPoints="0;0.3;0.6;1" keyTimes="0;0.3;0.74;1" calcMode="linear"/></path></g>
+<rect x="640" y="124" width="520" height="300" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="660" y="154" class="s" font-size="14" font-weight="700" fill="#E6EDF3" text-anchor="start">Signed-in customers during a release night</text>
+<text x="660" y="174" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">illustration, not measured data</text>
+<path d="M680 374 H1136" stroke="#30363D" stroke-width="1.2"/>
+<path d="M680 204 V374" stroke="#30363D" stroke-width="1.2"/>
+<rect x="816.8" y="204" width="200.6" height="170" fill="#F85149" fill-opacity="0.128"/>
+<text x="917.12" y="222" class="s" font-size="11.5" font-weight="700" fill="#F85149" text-anchor="middle">maintenance window</text>
+<text x="917.12" y="238" class="s" font-size="11" font-weight="400" fill="#F85149" text-anchor="middle">site returns 503</text>
+<path d="M680.0 299.6 L716.5 294.8 L753.0 302.0 L789.4 297.2 L816.8 302.0 L830.5 371.6 L1008.3 374.0 L1035.7 352.4 L1063.0 333.2 L1099.5 318.8 L1136.0 311.6" fill="none" stroke="#2F81F7" stroke-width="2.4" stroke-linejoin="round"/>
+<g class="motion"><circle r="5" fill="#2F81F7" stroke="#0D1117" stroke-width="2"><animateMotion dur="12.0s" repeatCount="indefinite" path="M680.0 299.6 L716.5 294.8 L753.0 302.0 L789.4 297.2 L816.8 302.0 L830.5 371.6 L1008.3 374.0 L1035.7 352.4 L1063.0 333.2 L1099.5 318.8 L1136.0 311.6"/></circle></g>
+<text x="672" y="378" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="end">0</text>
+<text x="680" y="394" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="start">evening</text>
+<text x="1136" y="394" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="end">next morning</text>
+<text x="1136" y="299.6" class="s" font-size="11" font-weight="400" fill="#7D8590" text-anchor="end">some never come back</text>
+<g class="motion" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.31;0.32;0.42;1" dur="12.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 60;0 60" keyTimes="0;0.32;0.42;1" dur="12.0s" repeatCount="indefinite"/>
+<g transform="translate(838.8,256) scale(0.7)" fill="none" stroke="#F85149" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M2 26 C2 17 22 17 22 26"/></g>
+</g>
+<g class="motion" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.34;0.35;0.45;1" dur="12.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 60;0 60" keyTimes="0;0.35;0.45;1" dur="12.0s" repeatCount="indefinite"/>
+<g transform="translate(864.8,256) scale(0.7)" fill="none" stroke="#F85149" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M2 26 C2 17 22 17 22 26"/></g>
+</g>
+<g class="motion" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.37;0.38;0.48;1" dur="12.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 60;0 60" keyTimes="0;0.38;0.48;1" dur="12.0s" repeatCount="indefinite"/>
+<g transform="translate(890.8,256) scale(0.7)" fill="none" stroke="#F85149" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M2 26 C2 17 22 17 22 26"/></g>
+</g>
+<g class="motion" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.4;0.41;0.51;1" dur="12.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 60;0 60" keyTimes="0;0.41;0.51;1" dur="12.0s" repeatCount="indefinite"/>
+<g transform="translate(916.8,256) scale(0.7)" fill="none" stroke="#F85149" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M2 26 C2 17 22 17 22 26"/></g>
+</g>
+<g class="motion" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.43;0.44;0.54;1" dur="12.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 60;0 60" keyTimes="0;0.44;0.54;1" dur="12.0s" repeatCount="indefinite"/>
+<g transform="translate(942.8,256) scale(0.7)" fill="none" stroke="#F85149" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M2 26 C2 17 22 17 22 26"/></g>
+</g>
+<text x="40" y="452" class="s" font-size="14" font-weight="700" fill="#E6EDF3" text-anchor="start">How a release works today</text>
+<rect x="40" y="466" width="214" height="58" rx="10" fill="#161B22" stroke="#F85149" stroke-width="1.2"/>
+<text x="54" y="490" class="s" font-size="13" font-weight="700" fill="#F85149" text-anchor="start">1. Maintenance page on</text>
+<text x="54" y="510" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">site returns 503</text>
+<rect class="motion" x="37" y="463" width="220" height="64" rx="12" fill="none" stroke="#F85149" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2999;0.3;0.388;0.396;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<path d="M255 495 H263" fill="none" stroke="#7D8590" stroke-width="1.2" marker-end="url(#arrow-7D8590)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="264" y="466" width="214" height="58" rx="10" fill="#161B22" stroke="#F85149" stroke-width="1.2"/>
+<text x="278" y="490" class="s" font-size="13" font-weight="700" fill="#F85149" text-anchor="start">2. Stop the app</text>
+<text x="278" y="510" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">sessions are cut off</text>
+<rect class="motion" x="261" y="463" width="220" height="64" rx="12" fill="none" stroke="#F85149" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3879;0.388;0.476;0.484;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<path d="M479 495 H487" fill="none" stroke="#7D8590" stroke-width="1.2" marker-end="url(#arrow-7D8590)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="488" y="466" width="214" height="58" rx="10" fill="#161B22" stroke="#F85149" stroke-width="1.2"/>
+<text x="502" y="490" class="s" font-size="13" font-weight="700" fill="#F85149" text-anchor="start">3. Back up and migrate</text>
+<text x="502" y="510" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">schema changed in place</text>
+<rect class="motion" x="485" y="463" width="220" height="64" rx="12" fill="none" stroke="#F85149" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4759;0.476;0.564;0.572;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<path d="M703 495 H711" fill="none" stroke="#7D8590" stroke-width="1.2" marker-end="url(#arrow-7D8590)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="712" y="466" width="214" height="58" rx="10" fill="#161B22" stroke="#F85149" stroke-width="1.2"/>
+<text x="726" y="490" class="s" font-size="13" font-weight="700" fill="#F85149" text-anchor="start">4. Start new version</text>
+<text x="726" y="510" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">check it by hand</text>
+<rect class="motion" x="709" y="463" width="220" height="64" rx="12" fill="none" stroke="#F85149" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5639;0.564;0.652;0.66;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<path d="M927 495 H935" fill="none" stroke="#7D8590" stroke-width="1.2" marker-end="url(#arrow-7D8590)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="936" y="466" width="214" height="58" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="950" y="490" class="s" font-size="13" font-weight="700" fill="#E6EDF3" text-anchor="start">5. Page off</text>
+<text x="950" y="510" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">customers return</text>
+<rect class="motion" x="933" y="463" width="220" height="64" rx="12" fill="none" stroke="#3FB950" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6519;0.652;0.84;0.848;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<g transform="translate(40,538) scale(0.75)" fill="none" stroke="#D29922" stroke-width="1.8"><path d="M12 2 L23 22 H1 Z" stroke-linejoin="round"/><path d="M12 9 V15"/><circle cx="12" cy="18.5" r="0.9" fill="#D29922"/></g>
+<text x="64" y="553" class="s" font-size="12.5" font-weight="600" fill="#D29922" text-anchor="start">If the new version is broken: restore the database backup and redeploy the old build, with the site still down.</text>
+<rect x="40" y="576" width="272" height="96" rx="10" fill="#F85149" fill-opacity="0.096" stroke="#F85149" stroke-width="1.4"/>
+<g transform="translate(54,589) scale(0.8)" fill="none" stroke="#F85149" stroke-width="1.8"><path d="M12 2 L23 22 H1 Z" stroke-linejoin="round"/><path d="M12 9 V15"/><circle cx="12" cy="18.5" r="0.9" fill="#F85149"/></g>
+<text x="82" y="605" class="s" font-size="13.5" font-weight="700" fill="#F85149" text-anchor="start">Paying customers locked out</text>
+<text x="54" y="632" class="s" font-size="12" font-weight="400" fill="#E6EDF3" text-anchor="start">firms working late lose</text>
+<text x="54" y="651" class="s" font-size="12" font-weight="400" fill="#E6EDF3" text-anchor="start">access and unsaved work</text>
+<rect x="324" y="576" width="272" height="96" rx="10" fill="#F85149" fill-opacity="0.096" stroke="#F85149" stroke-width="1.4"/>
+<g transform="translate(338,589) scale(0.8)" fill="none" stroke="#F85149" stroke-width="1.8"><path d="M12 2 L23 22 H1 Z" stroke-linejoin="round"/><path d="M12 9 V15"/><circle cx="12" cy="18.5" r="0.9" fill="#F85149"/></g>
+<text x="366" y="605" class="s" font-size="13.5" font-weight="700" fill="#F85149" text-anchor="start">Releases get batched</text>
+<text x="338" y="632" class="s" font-size="12" font-weight="400" fill="#E6EDF3" text-anchor="start">fewer, bigger releases, each</text>
+<text x="338" y="651" class="s" font-size="12" font-weight="400" fill="#E6EDF3" text-anchor="start">with more that can go wrong</text>
+<rect x="608" y="576" width="272" height="96" rx="10" fill="#F85149" fill-opacity="0.096" stroke="#F85149" stroke-width="1.4"/>
+<g transform="translate(622,589) scale(0.8)" fill="none" stroke="#F85149" stroke-width="1.8"><path d="M12 2 L23 22 H1 Z" stroke-linejoin="round"/><path d="M12 9 V15"/><circle cx="12" cy="18.5" r="0.9" fill="#F85149"/></g>
+<text x="650" y="605" class="s" font-size="13.5" font-weight="700" fill="#F85149" text-anchor="start">Slow, risky rollback</text>
+<text x="622" y="632" class="s" font-size="12" font-weight="400" fill="#E6EDF3" text-anchor="start">restore a backup and redeploy</text>
+<text x="622" y="651" class="s" font-size="12" font-weight="400" fill="#E6EDF3" text-anchor="start">while the site stays down</text>
+<rect x="892" y="576" width="272" height="96" rx="10" fill="#F85149" fill-opacity="0.096" stroke="#F85149" stroke-width="1.4"/>
+<g transform="translate(906,589) scale(0.8)" fill="none" stroke="#F85149" stroke-width="1.8"><path d="M12 2 L23 22 H1 Z" stroke-linejoin="round"/><path d="M12 9 V15"/><circle cx="12" cy="18.5" r="0.9" fill="#F85149"/></g>
+<text x="934" y="605" class="s" font-size="13.5" font-weight="700" fill="#F85149" text-anchor="start">Night work and tickets</text>
+<text x="906" y="632" class="s" font-size="12" font-weight="400" fill="#E6EDF3" text-anchor="start">engineers on call at night, support</text>
+<text x="906" y="651" class="s" font-size="12" font-weight="400" fill="#E6EDF3" text-anchor="start">answers questions next day</text></svg>

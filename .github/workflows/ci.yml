@@ -1,0 +1,270 @@
+# CI for Casewren: proves the zero-downtime release pattern on every pull
+# request, with no cloud account and no secrets.
+#
+# Every step is a script in scripts/, so the same commands run here, on a
+# laptop (docs/RUNBOOK.md part A) and, where it applies, in the Azure
+# Pipelines templates in pipelines/azure-devops/.
+#
+#   lint ────────────────────────────────────────────────────────┐
+#   unit-tests (PostgreSQL 17) ─► package (blue + green zips) ─┬─► release-test ──────┤
+#                                                             └─► release-self-test ─┼─► release-gate
+#   infra (Terraform, TFLint, Checkov, pipeline YAML) ──────────────────────────────┘
+#
+# No containers: PostgreSQL 17 and nginx run as plain processes on the runner
+# (scripts/install-system-packages.sh, scripts/start-postgres.sh), and the app
+# runs from the same zip packages that Azure App Service deploys.
+
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: read the code, nothing else. No job asks for more.
+permissions:
+  contents: read
+
+# A new push to a pull request cancels that PR's older run. Runs on main get
+# a unique group (the run ID), so they are never cancelled mid-way.
+# cancel-in-progress stays a literal: Checkov's workflow parser skips the
+# file when it is an expression.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.13"
+  REPORT_DIR: reports
+  # Same PostgreSQL major version as infra/modules/postgres (checked by its terraform test).
+  PG_MAJOR: "17"
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Ruff (hash-locked), ShellCheck and actionlint (checksum verified)
+        run: |
+          python -m pip install --disable-pip-version-check --quiet --require-hashes \
+            -r app/requirements.txt -r app/requirements-dev.txt
+          bash scripts/install-tools.sh shellcheck actionlint
+
+      - name: Lint
+        run: bash scripts/lint.sh
+
+  unit-tests:
+    name: Unit + integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      # Throwaway PostgreSQL 17 on 127.0.0.1:5432 for this job only; sets PG_ADMIN_URL.
+      - name: Install and start PostgreSQL 17 and nginx
+        run: |
+          bash scripts/install-system-packages.sh
+          bash scripts/start-postgres.sh
+
+      # Both releases against the in-memory store, then migrations and both
+      # releases against the real PostgreSQL (expand, backfill, contract held
+      # back, contract-too-early breaks blue).
+      - name: pytest
+        env:
+          REQUIRE_DATABASE_TESTS: "1"
+        run: TEST_DATABASE_URL="$PG_ADMIN_URL" bash scripts/unit-tests.sh
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: reports-unit-tests
+          path: reports/
+          retention-days: 14
+
+  package:
+    name: Package
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      # dist/casewren-1.4.0.zip (blue) and dist/casewren-1.5.0.zip (green),
+      # each checked. The release jobs test exactly these zips, and the Azure
+      # pipeline deploys the same kind of zip to the staging slot.
+      - name: Package and check
+        run: bash scripts/package-app.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: dist/
+          retention-days: 3
+
+  release-test:
+    name: Zero-downtime release test
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: dist
+
+      # Throwaway PostgreSQL 17 on 127.0.0.1:5432 for this job only; sets PG_ADMIN_URL.
+      - name: Install and start PostgreSQL 17 and nginx
+        run: |
+          bash scripts/install-system-packages.sh
+          bash scripts/start-postgres.sh
+
+      - name: Install the app dependencies (hash-locked)
+        run: python -m pip install --disable-pip-version-check --quiet --require-hashes -r app/requirements.txt
+
+      - name: Install k6 (checksum verified)
+        run: bash scripts/install-tools.sh k6
+
+      # Blue live -> expand migration -> green ready -> preview check ->
+      # switch -> switch back, while k6 sends 40 requests/s. Gate: 0 failed
+      # requests, p95 < 500 ms, both versions served. Report in the job summary.
+      - name: Release test (blue -> green -> blue under load)
+        run: bash scripts/release-test.sh release
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: reports-release-test
+          path: reports/
+          retention-days: 14
+
+  release-self-test:
+    name: Release gate self-test (must block broken releases)
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: dist
+
+      # Throwaway PostgreSQL 17 on 127.0.0.1:5432 for this job only; sets PG_ADMIN_URL.
+      - name: Install and start PostgreSQL 17 and nginx
+        run: |
+          bash scripts/install-system-packages.sh
+          bash scripts/start-postgres.sh
+
+      - name: Install the app dependencies (hash-locked)
+        run: python -m pip install --disable-pip-version-check --quiet --require-hashes -r app/requirements.txt
+
+      - name: Install k6 (checksum verified)
+        run: bash scripts/install-tools.sh k6
+
+      # Passes only if both broken releases are stopped for the expected
+      # reason: contract migration too early (customers get errors) and
+      # missing migration (green never ready, release stops before the switch).
+      - name: Self-test
+        run: bash scripts/release-self-test.sh
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: reports-release-self-test
+          path: reports/
+          retention-days: 14
+
+  infra:
+    name: Infrastructure (Terraform, TFLint, Checkov, pipeline YAML)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Terraform, TFLint (checksum verified), Checkov + PyYAML (hash-locked)
+        run: bash scripts/install-tools.sh terraform tflint python
+
+      - name: Gate
+        env:
+          # tflint --init downloads the azurerm ruleset from GitHub releases;
+          # the token only avoids the anonymous API rate limit.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash scripts/gate-iac.sh
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: reports-infra
+          path: reports/
+          retention-days: 14
+
+  release-gate:
+    name: Release gate
+    needs: [lint, unit-tests, package, release-test, release-self-test, infra]
+    # Runs even when a job failed, so the summary shows what blocked the release.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        continue-on-error: true # a job that failed early may have no reports
+        with:
+          pattern: reports-*
+          path: reports
+
+      - name: Decide and summarise
+        env:
+          GATE_LINT: ${{ needs.lint.result }}
+          GATE_UNIT_TESTS: ${{ needs.unit-tests.result }}
+          GATE_BUILD: ${{ needs.package.result }}
+          GATE_RELEASE_TEST: ${{ needs.release-test.result }}
+          GATE_RELEASE_SELF_TEST: ${{ needs.release-self-test.result }}
+          GATE_INFRA: ${{ needs.infra.result }}
+        run: python3 scripts/quality_gate.py reports

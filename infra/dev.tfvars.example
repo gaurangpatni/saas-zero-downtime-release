@@ -1,0 +1,12 @@
+# Copy to dev.tfvars and adjust. Smallest sizes that still support slots.
+environment = "dev"
+location    = "eastus2"
+
+app_service_sku  = "P0v3" # Standard S1 also has slots
+app_worker_count = 1
+
+postgres_sku                   = "B_Standard_B1ms"
+postgres_backup_retention_days = 7
+
+# alert_email                   = "you@example.com"
+# release_pipeline_principal_id = "<object ID of the service connection's identity>"

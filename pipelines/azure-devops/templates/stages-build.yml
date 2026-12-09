@@ -1,0 +1,44 @@
+# Stage Build: test, package the app once, publish the package. Every later
+# stage uses this exact file (pipeline artifact "package", from this run).
+
+stages:
+  - stage: Build
+    displayName: Test and package
+    pool:
+      vmImage: ubuntu-latest
+    jobs:
+      - job: Build
+        displayName: Unit tests, zip package
+        steps:
+          - checkout: self
+            persistCredentials: false
+
+          - task: UsePythonVersion@0
+            displayName: Python 3.13
+            inputs:
+              versionSpec: "3.13"
+
+          - bash: |
+              set -euo pipefail
+              python -m pip install --disable-pip-version-check --quiet --require-hashes \
+                -r app/requirements.txt -r app/requirements-dev.txt
+              bash scripts/unit-tests.sh
+            displayName: Unit tests (pytest)
+
+          - task: PublishTestResults@2
+            displayName: Publish test results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: reports/pytest.xml
+
+          # Same script as CI: casewren/, migrations/, gunicorn.conf.py,
+          # requirements.txt and a VERSION file, checked before publishing.
+          - bash: bash scripts/package-app.sh "$(appVersion)"
+            displayName: Package $(packageFile)
+
+          - task: PublishPipelineArtifact@1
+            displayName: Publish package
+            inputs:
+              targetPath: dist/$(packageFile)
+              artifact: package
