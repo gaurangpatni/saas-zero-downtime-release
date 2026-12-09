@@ -1,0 +1,62 @@
+# Local stand-in for the App Service front end, used only by the release test.
+#
+#   :PROXY_PORT    "production hostname"  -> upstream in live.upstream
+#   :PREVIEW_PORT  "staging slot hostname" -> upstream in preview.upstream
+#
+# scripts/release-test.sh rewrites live.upstream and runs `nginx -s reload`
+# to switch traffic. On reload nginx starts new workers with the new
+# upstream and lets the old workers finish the requests they are serving,
+# so nothing in flight is dropped. App Service does the same job with a
+# slot swap (docs/adr/0004). __DIR__ is replaced with this file's folder.
+
+worker_processes 2;
+pid __DIR__/nginx.pid;
+error_log __DIR__/error.log warn;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    log_format release '$msec $status $request_time $upstream_addr "$request"';
+    access_log __DIR__/access.log release;
+
+    client_body_temp_path __DIR__/tmp/body;
+    proxy_temp_path __DIR__/tmp/proxy;
+    fastcgi_temp_path __DIR__/tmp/fastcgi;
+    uwsgi_temp_path __DIR__/tmp/uwsgi;
+    scgi_temp_path __DIR__/tmp/scgi;
+
+    # One connection per request to the app. Upstream keep-alive is left
+    # off on purpose: Gunicorn may close an idle connection at the moment
+    # nginx reuses it, which shows up as a 502 that has nothing to do with
+    # the release.
+    upstream live {
+        include __DIR__/live.upstream;
+    }
+
+    upstream preview {
+        include __DIR__/preview.upstream;
+    }
+
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 15s;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    server_tokens off;
+
+    server {
+        listen 127.0.0.1:__PROXY_PORT__;
+        location / {
+            proxy_pass http://live;
+        }
+    }
+
+    server {
+        listen 127.0.0.1:__PREVIEW_PORT__;
+        location / {
+            proxy_pass http://preview;
+        }
+    }
+}

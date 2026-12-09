@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ ws.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('casewren.dashboard') }}">Workspaces</a> / {{ ws.slug }}</p>
+<section class="card detail">
+  <h1>{{ ws.name }}</h1>
+  <dl>
+    <div><dt>Plan</dt><dd><span class="plan plan-{{ ws.plan_code }}">{{ ws.plan_name }}</span> · {{ ws.monthly_price_cents | money }} per month</dd></div>
+    <div><dt>Seats</dt><dd><meter min="0" max="{{ ws.seat_limit }}" value="{{ ws.seats_used }}" high="{{ (ws.seat_limit * 0.9) | int }}"></meter> {{ ws.seats_used }} of {{ ws.seat_limit }} in use</dd></div>
+    <div><dt>Customer since</dt><dd>{{ ws.created_at.strftime('%d %B %Y') }}</dd></div>
+    <div><dt>API</dt><dd><a href="{{ url_for('casewren.api_workspace', slug=ws.slug) }}"><code>/api/v1/workspaces/{{ ws.slug }}</code></a></dd></div>
+  </dl>
+</section>
+{% endblock %}

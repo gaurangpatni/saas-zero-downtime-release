@@ -1,0 +1,15 @@
+# Copy to prod.tfvars and adjust. Zone-redundant app and database.
+environment = "prod"
+location    = "eastus2"
+
+app_service_sku    = "P1v3"
+app_worker_count   = 3
+app_zone_balancing = true
+
+postgres_sku                   = "GP_Standard_D2ds_v5"
+postgres_high_availability     = true
+postgres_geo_backup            = true
+postgres_backup_retention_days = 35
+
+# alert_email                   = "oncall@example.com"
+# release_pipeline_principal_id = "<object ID of the service connection's identity>"

@@ -1,0 +1,5 @@
+# Test and lint dependencies. Not installed on App Service.
+#   uv pip compile requirements-dev.in --python-version 3.13 --universal --generate-hashes -o requirements-dev.txt
+-c requirements.txt
+pytest==9.2.0
+ruff==0.17.6

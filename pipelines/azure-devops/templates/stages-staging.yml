@@ -1,0 +1,63 @@
+# Stages DeployStaging, MigrateExpand, SmokeStaging. Production keeps
+# serving the old version the whole time.
+
+stages:
+  - stage: DeployStaging
+    displayName: Deploy to staging slot
+    dependsOn: Build
+    pool:
+      vmImage: ubuntu-latest
+    jobs:
+      - deployment: DeployStagingSlot
+        displayName: New package to the staging slot
+        # No checks on this environment: staging is not customer-facing.
+        environment: casewren-staging
+        strategy:
+          runOnce:
+            deploy:
+              # A deployment job downloads this run's artifacts first:
+              # $(Pipeline.Workspace)/package/$(packageFile).
+              # App Service installs requirements.txt during the deployment
+              # (SCM_DO_BUILD_DURING_DEPLOYMENT, set by Terraform); the Python
+              # version and start command are also set by Terraform.
+              steps:
+                - task: AzureWebApp@1
+                  displayName: Deploy $(packageFile) to slot "staging"
+                  inputs:
+                    azureSubscription: $(serviceConnection)
+                    appType: webAppLinux
+                    appName: $(webAppName)
+                    deployToSlotOrASE: true
+                    resourceGroupName: $(resourceGroupName)
+                    slotName: staging
+                    package: $(Pipeline.Workspace)/package/$(packageFile)
+
+  - stage: MigrateExpand
+    displayName: Database expand migration
+    dependsOn: DeployStaging
+    pool:
+      vmImage: ubuntu-latest
+    jobs:
+      - job: Migrate
+        displayName: migrate up (expand only)
+        steps:
+          - checkout: none
+          - template: steps-migrate.yml
+
+  - stage: SmokeStaging
+    displayName: Smoke test staging slot
+    dependsOn: MigrateExpand
+    pool:
+      vmImage: ubuntu-latest
+    jobs:
+      - job: Smoke
+        displayName: Read-only smoke test
+        steps:
+          - checkout: self
+            persistCredentials: false
+          - template: steps-smoke.yml
+            parameters:
+              url: https://$(webAppName)-staging.azurewebsites.net
+              expectVersion: $(appVersion)
+              expectSlot: staging
+              waitReady: 300

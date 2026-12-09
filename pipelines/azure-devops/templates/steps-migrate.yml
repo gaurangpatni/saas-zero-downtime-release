@@ -1,0 +1,64 @@
+# Expand migration from a Microsoft-hosted agent:
+#   1. read DATABASE_URL from Key Vault (masked in logs)
+#   2. open the PostgreSQL firewall for this agent's IP only
+#   3. run `python -m casewren.migrate up` from the package being released
+#      (contract migrations are skipped by the runner unless --allow-contract)
+#   4. close the firewall rule again, also when the migration failed
+
+steps:
+  - task: AzureKeyVault@2
+    displayName: Read database-url from Key Vault
+    inputs:
+      azureSubscription: $(serviceConnection)
+      KeyVaultName: $(keyVaultName)
+      SecretsFilter: database-url
+      RunAsPreJob: false
+
+  - task: AzureCLI@2
+    displayName: Open firewall for this agent
+    inputs:
+      azureSubscription: $(serviceConnection)
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        set -euo pipefail
+        ip="$(curl -fsS --retry 3 https://api.ipify.org)"
+        echo "Agent IP: $ip"
+        az postgres flexible-server firewall-rule create \
+          --resource-group "$(resourceGroupName)" --name "$(postgresServerName)" \
+          --rule-name "pipeline-$(Build.BuildId)" --start-ip-address "$ip" --end-ip-address "$ip" \
+          --output none
+
+  - download: current
+    artifact: package
+    displayName: Download the package being released
+
+  - task: UsePythonVersion@0
+    displayName: Python 3.13
+    inputs:
+      versionSpec: "3.13"
+
+  - bash: |
+      set -euo pipefail
+      mkdir -p release
+      python -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' \
+        "$(Pipeline.Workspace)/package/$(packageFile)" release
+      cd release
+      python -m pip install --disable-pip-version-check --quiet --require-hashes -r requirements.txt
+      python -m casewren.migrate up
+    displayName: migrate up (expand + backfill)
+    workingDirectory: $(Agent.TempDirectory)
+    env:
+      DATABASE_URL: $(database-url)
+
+  - task: AzureCLI@2
+    displayName: Close firewall rule
+    condition: always()
+    inputs:
+      azureSubscription: $(serviceConnection)
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        az postgres flexible-server firewall-rule delete \
+          --resource-group "$(resourceGroupName)" --name "$(postgresServerName)" \
+          --rule-name "pipeline-$(Build.BuildId)" --yes --output none || true

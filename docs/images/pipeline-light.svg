@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" aria-labelledby="t d"><title id="t">CI/CD: GitHub Actions proves the release pattern; Azure Pipelines releases to slots</title><desc id="d">GitHub Actions on pull_request, push to main and workflow_dispatch: lint, unit and integration tests with PostgreSQL 17, packaging of the blue and green zips, the zero-downtime release test, the release gate self-test and the infrastructure checks, then the release gate. The release test timeline: blue live, expand migration, green ready, preview check, switch, switch back, with k6 traffic throughout. Below, the Azure Pipelines stages, which are not run by this repository.</desc><style>.s{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;}.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}@media (prefers-reduced-motion: reduce){.motion{display:none;}}</style><defs><marker id="arrow-59636E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#59636E"/></marker></defs><rect width="1200" height="740" rx="14" fill="#FFFFFF" stroke="#D1D9E0"/><text x="40" y="44" class="s" font-size="12" font-weight="700" fill="#0969DA" text-anchor="start">CI/CD · .GITHUB/WORKFLOWS/CI.YML</text>
+<text x="40" y="72" class="s" font-size="22" font-weight="700" fill="#1F2328" text-anchor="start">Every pull request runs a real release, switch and switch back</text>
+<text x="40" y="96" class="s" font-size="13.5" font-weight="400" fill="#59636E" text-anchor="start">pull_request · push to main · workflow_dispatch · permissions: contents: read · no secrets</text>
+<rect x="40" y="130" width="200" height="56" rx="9" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.2"/>
+<rect x="40" y="130" width="5" height="56" rx="2" fill="#0969DA"/>
+<text x="56" y="154" class="m" font-size="13" font-weight="700" fill="#1F2328" text-anchor="start">lint</text>
+<text x="56" y="173" class="s" font-size="11" font-weight="400" fill="#59636E" text-anchor="start">ruff, shellcheck, actionlint</text>
+<rect class="motion" x="37" y="127" width="206" height="62" rx="11" fill="none" stroke="#1A7F37" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0199;0.02;0.86;0.868;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<g transform="translate(224,146)"><circle r="7" fill="#1A7F37" fill-opacity="0.15" stroke="#1A7F37" stroke-width="1.6"/><path d="M-3.15 0 l2.1 2.4499999999999997 l4.2 -4.8999999999999995" fill="none" stroke="#1A7F37" stroke-width="1.8" stroke-linecap="round"/></g>
+<rect x="40" y="200" width="200" height="56" rx="9" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.2"/>
+<rect x="40" y="200" width="5" height="56" rx="2" fill="#0969DA"/>
+<text x="56" y="224" class="m" font-size="13" font-weight="700" fill="#1F2328" text-anchor="start">unit-tests</text>
+<text x="56" y="243" class="s" font-size="11" font-weight="400" fill="#59636E" text-anchor="start">pytest + PostgreSQL 17</text>
+<rect class="motion" x="37" y="197" width="206" height="62" rx="11" fill="none" stroke="#1A7F37" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0199;0.02;0.86;0.868;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<g transform="translate(224,216)"><circle r="7" fill="#1A7F37" fill-opacity="0.15" stroke="#1A7F37" stroke-width="1.6"/><path d="M-3.15 0 l2.1 2.4499999999999997 l4.2 -4.8999999999999995" fill="none" stroke="#1A7F37" stroke-width="1.8" stroke-linecap="round"/></g>
+<rect x="40" y="270" width="200" height="56" rx="9" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.2"/>
+<rect x="40" y="270" width="5" height="56" rx="2" fill="#0969DA"/>
+<text x="56" y="294" class="m" font-size="13" font-weight="700" fill="#1F2328" text-anchor="start">infra</text>
+<text x="56" y="313" class="s" font-size="11" font-weight="400" fill="#59636E" text-anchor="start">terraform test, TFLint, Checkov</text>
+<rect class="motion" x="37" y="267" width="206" height="62" rx="11" fill="none" stroke="#1A7F37" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0199;0.02;0.86;0.868;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<g transform="translate(224,286)"><circle r="7" fill="#1A7F37" fill-opacity="0.15" stroke="#1A7F37" stroke-width="1.6"/><path d="M-3.15 0 l2.1 2.4499999999999997 l4.2 -4.8999999999999995" fill="none" stroke="#1A7F37" stroke-width="1.8" stroke-linecap="round"/></g>
+<rect x="300" y="200" width="190" height="56" rx="9" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.2"/>
+<rect x="300" y="200" width="5" height="56" rx="2" fill="#0969DA"/>
+<text x="316" y="224" class="m" font-size="13" font-weight="700" fill="#1F2328" text-anchor="start">package</text>
+<text x="316" y="243" class="s" font-size="11" font-weight="400" fill="#59636E" text-anchor="start">blue + green zips</text>
+<rect class="motion" x="297" y="197" width="196" height="62" rx="11" fill="none" stroke="#1A7F37" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1599;0.16;0.86;0.868;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<g transform="translate(474,216)"><circle r="7" fill="#1A7F37" fill-opacity="0.15" stroke="#1A7F37" stroke-width="1.6"/><path d="M-3.15 0 l2.1 2.4499999999999997 l4.2 -4.8999999999999995" fill="none" stroke="#1A7F37" stroke-width="1.8" stroke-linecap="round"/></g>
+<rect x="550" y="150" width="220" height="56" rx="9" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.2"/>
+<rect x="550" y="150" width="5" height="56" rx="2" fill="#1A7F37"/>
+<text x="566" y="174" class="m" font-size="13" font-weight="700" fill="#1F2328" text-anchor="start">release-test</text>
+<text x="566" y="193" class="s" font-size="11" font-weight="400" fill="#59636E" text-anchor="start">switch + switch back</text>
+<rect class="motion" x="547" y="147" width="226" height="62" rx="11" fill="none" stroke="#1A7F37" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2799;0.28;0.86;0.868;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<g transform="translate(754,166)"><circle r="7" fill="#1A7F37" fill-opacity="0.15" stroke="#1A7F37" stroke-width="1.6"/><path d="M-3.15 0 l2.1 2.4499999999999997 l4.2 -4.8999999999999995" fill="none" stroke="#1A7F37" stroke-width="1.8" stroke-linecap="round"/></g>
+<rect x="550" y="250" width="220" height="56" rx="9" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.2"/>
+<rect x="550" y="250" width="5" height="56" rx="2" fill="#CF222E"/>
+<text x="566" y="274" class="m" font-size="13" font-weight="700" fill="#1F2328" text-anchor="start">release-self-test</text>
+<text x="566" y="293" class="s" font-size="11" font-weight="400" fill="#59636E" text-anchor="start">must block 2 bad releases</text>
+<rect class="motion" x="547" y="247" width="226" height="62" rx="11" fill="none" stroke="#1A7F37" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2799;0.28;0.86;0.868;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<g transform="translate(754,266)"><circle r="7" fill="#1A7F37" fill-opacity="0.15" stroke="#1A7F37" stroke-width="1.6"/><path d="M-3.15 0 l2.1 2.4499999999999997 l4.2 -4.8999999999999995" fill="none" stroke="#1A7F37" stroke-width="1.8" stroke-linecap="round"/></g>
+<rect x="840" y="190" width="200" height="76" rx="10" fill="#F6F8FA" stroke="#9A6700" stroke-width="1.2"/>
+<g transform="translate(856,210) scale(0.9)" fill="none" stroke="#9A6700" stroke-width="1.8"><rect x="2" y="10" width="18" height="13" rx="2"/><path d="M6 10 V6 C6 1 16 1 16 6 V10"/><circle cx="11" cy="16.5" r="1.6" fill="#9A6700"/></g>
+<text x="884" y="224" class="m" font-size="13.5" font-weight="700" fill="#1F2328" text-anchor="start">release-gate</text>
+<text x="856" y="250" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">needs all six jobs</text>
+<rect class="motion" x="837" y="187" width="206" height="82" rx="12" fill="none" stroke="#9A6700" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6999;0.7;0.9;0.908;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<path d="M240 228 H298" fill="none" stroke="#59636E" stroke-width="1.6" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490 228 C520 228 520 178 548 178" fill="none" stroke="#59636E" stroke-width="1.6" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490 228 C520 228 520 278 548 278" fill="none" stroke="#59636E" stroke-width="1.6" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770 178 C805 178 805 220 838 220" fill="none" stroke="#59636E" stroke-width="1.6" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770 278 C805 278 805 236 838 236" fill="none" stroke="#59636E" stroke-width="1.6" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 158 C700 120 820 140 900 188" fill="none" stroke="#59636E" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 298 C700 340 820 310 900 268" fill="none" stroke="#59636E" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1060" y="220" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">required check</text>
+<text x="1060" y="236" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">for main</text>
+<rect x="40" y="362" width="1120" height="196" rx="10" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.2"/>
+<text x="58" y="390" class="s" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Inside release-test (scripts/release-test.sh)</text>
+<text x="420" y="390" class="s" font-size="12" font-weight="400" fill="#59636E" text-anchor="start">k6 sends 40 requests/s from start to end; every wait is a condition with a deadline</text>
+<rect x="58" y="408" width="170" height="54" rx="8" fill="#0969DA" fill-opacity="0.090" stroke="#0969DA" stroke-width="1.4"/>
+<text x="70" y="430" class="s" font-size="13" font-weight="700" fill="#0969DA" text-anchor="start">Blue live</text>
+<text x="70" y="450" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">baseline</text>
+<rect class="motion" x="55" y="405" width="176" height="60" rx="10" fill="none" stroke="#0969DA" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2799;0.28;0.35;0.358;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<rect x="238" y="408" width="170" height="54" rx="8" fill="#9A6700" fill-opacity="0.090" stroke="#9A6700" stroke-width="1.4"/>
+<text x="250" y="430" class="s" font-size="13" font-weight="700" fill="#9A6700" text-anchor="start">Expand</text>
+<text x="250" y="450" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">0002 + 0003</text>
+<rect class="motion" x="235" y="405" width="176" height="60" rx="10" fill="none" stroke="#9A6700" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3499;0.35;0.42;0.428;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<rect x="418" y="408" width="170" height="54" rx="8" fill="#1A7F37" fill-opacity="0.090" stroke="#1A7F37" stroke-width="1.4"/>
+<text x="430" y="430" class="s" font-size="13" font-weight="700" fill="#1A7F37" text-anchor="start">Green ready</text>
+<text x="430" y="450" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">warm-up</text>
+<rect class="motion" x="415" y="405" width="176" height="60" rx="10" fill="none" stroke="#1A7F37" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4199;0.42;0.49;0.498;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<rect x="598" y="408" width="170" height="54" rx="8" fill="#8250DF" fill-opacity="0.090" stroke="#8250DF" stroke-width="1.4"/>
+<text x="610" y="430" class="s" font-size="13" font-weight="700" fill="#8250DF" text-anchor="start">Preview</text>
+<text x="610" y="450" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">smoke :8090</text>
+<rect class="motion" x="595" y="405" width="176" height="60" rx="10" fill="none" stroke="#8250DF" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4899;0.49;0.56;0.568;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<rect x="778" y="408" width="170" height="54" rx="8" fill="#1A7F37" fill-opacity="0.090" stroke="#1A7F37" stroke-width="1.4"/>
+<text x="790" y="430" class="s" font-size="13" font-weight="700" fill="#1A7F37" text-anchor="start">Switch</text>
+<text x="790" y="450" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">green live</text>
+<rect class="motion" x="775" y="405" width="176" height="60" rx="10" fill="none" stroke="#1A7F37" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5599;0.56;0.63;0.638;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<rect x="958" y="408" width="170" height="54" rx="8" fill="#0969DA" fill-opacity="0.090" stroke="#0969DA" stroke-width="1.4"/>
+<text x="970" y="430" class="s" font-size="13" font-weight="700" fill="#0969DA" text-anchor="start">Switch back</text>
+<text x="970" y="450" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">blue live</text>
+<rect class="motion" x="955" y="405" width="176" height="60" rx="10" fill="none" stroke="#0969DA" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6299;0.63;0.7;0.708;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<rect x="58" y="482" width="720" height="14" rx="4" fill="#0969DA" fill-opacity="0.55"/>
+<rect x="778" y="482" width="180" height="14" fill="#1A7F37" fill-opacity="0.65"/>
+<rect x="958" y="482" width="170" height="14" rx="4" fill="#0969DA" fill-opacity="0.55"/>
+<text x="58" y="516" class="s" font-size="11.5" font-weight="600" fill="#0969DA" text-anchor="start">requests served by blue 1.4.0</text>
+<text x="782" y="516" class="s" font-size="11.5" font-weight="600" fill="#1A7F37" text-anchor="start">by green 1.5.0</text>
+<text x="1128" y="516" class="s" font-size="11.5" font-weight="600" fill="#0969DA" text-anchor="end">by blue again</text>
+<g class="motion"><rect x="58" y="478" width="2" height="22" fill="#1F2328"><animate attributeName="x" values="58;58;1128;1128" keyTimes="0;0.28;0.7;1" dur="12.0s" repeatCount="indefinite"/></rect></g>
+<g transform="translate(70,538)"><circle r="8" fill="#1A7F37" fill-opacity="0.15" stroke="#1A7F37" stroke-width="1.6"/><path d="M-3.6 0 l2.4 2.8 l4.8 -5.6" fill="none" stroke="#1A7F37" stroke-width="1.8" stroke-linecap="round"/></g>
+<text x="86" y="543" class="s" font-size="12.5" font-weight="600" fill="#1F2328" text-anchor="start">Gate: 0 failed requests · p95 &lt; 500 ms · both versions served · report in the job summary</text>
+<rect x="40" y="580" width="1120" height="140" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="56" y="606" class="m" font-size="13.5" font-weight="700" fill="#1F2328" text-anchor="start">pipelines/azure-devops/</text>
+<text x="260" y="606" class="s" font-size="12" font-weight="400" fill="#59636E" text-anchor="start">release to App Service slots; checked by CI (YAML, templates, task inputs), not run</text>
+<rect x="56" y="622" width="148" height="40" rx="8" fill="#F6F8FA" stroke="#0969DA" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="66" y="647" class="s" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start">Package</text>
+<path d="M205 642 H212" fill="none" stroke="#59636E" stroke-width="1.1" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="213" y="622" width="148" height="40" rx="8" fill="#F6F8FA" stroke="#1A7F37" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="223" y="647" class="s" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start">Deploy staging</text>
+<path d="M362 642 H369" fill="none" stroke="#59636E" stroke-width="1.1" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="370" y="622" width="148" height="40" rx="8" fill="#F6F8FA" stroke="#9A6700" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="380" y="647" class="s" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start">Expand migration</text>
+<path d="M519 642 H526" fill="none" stroke="#59636E" stroke-width="1.1" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="527" y="622" width="148" height="40" rx="8" fill="#F6F8FA" stroke="#1A7F37" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="537" y="647" class="s" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start">Smoke staging</text>
+<path d="M676 642 H683" fill="none" stroke="#59636E" stroke-width="1.1" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="684" y="622" width="148" height="40" rx="8" fill="#F6F8FA" stroke="#8250DF" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="694" y="647" class="s" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start">Swap preview</text>
+<path d="M833 642 H840" fill="none" stroke="#59636E" stroke-width="1.1" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="622" width="148" height="40" rx="8" fill="#F6F8FA" stroke="#9A6700" stroke-width="1.2" stroke-dasharray="6 5"/>
+<g transform="translate(849,630) scale(0.7)" fill="none" stroke="#9A6700" stroke-width="1.8"><rect x="2" y="10" width="18" height="13" rx="2"/><path d="M6 10 V6 C6 1 16 1 16 6 V10"/><circle cx="11" cy="16.5" r="1.6" fill="#9A6700"/></g>
+<text x="867" y="647" class="s" font-size="11.5" font-weight="600" fill="#1F2328" text-anchor="start">Approve, complete</text>
+<path d="M990 642 H997" fill="none" stroke="#59636E" stroke-width="1.1" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="998" y="622" width="148" height="40" rx="8" fill="#F6F8FA" stroke="#1A7F37" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="1008" y="647" class="s" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start">Verify prod</text>
+<rect x="684" y="676" width="462" height="32" rx="8" fill="#F6F8FA" stroke="#CF222E" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="696" y="697" class="s" font-size="11.5" font-weight="600" fill="#CF222E" text-anchor="start">on failure: Cancel Swap or Swap Slots back (no approval)</text></svg>

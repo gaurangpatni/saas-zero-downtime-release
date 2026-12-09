@@ -1,0 +1,33 @@
+# Read-only smoke test (scripts/smoke_test.py; the release test in GitHub
+# Actions runs the same script against the local stand-in).
+
+parameters:
+  - name: url
+    type: string
+  - name: expectVersion
+    type: string
+    default: ""
+  - name: rejectVersion
+    type: string
+    default: ""
+  - name: expectSlot
+    type: string
+    default: ""
+  - name: waitReady
+    type: number
+    default: 120
+
+steps:
+  - bash: |
+      set -euo pipefail
+      args=(--wait-ready "${{ parameters.waitReady }}")
+      [ -z "$EXPECT_VERSION" ] || args+=(--expect-version "$EXPECT_VERSION")
+      [ -z "$REJECT_VERSION" ] || args+=(--reject-version "$REJECT_VERSION")
+      [ -z "$EXPECT_SLOT" ] || args+=(--expect-slot "$EXPECT_SLOT")
+      python3 scripts/smoke_test.py "$SMOKE_URL" "${args[@]}"
+    displayName: Smoke test ${{ parameters.url }}
+    env:
+      SMOKE_URL: ${{ parameters.url }}
+      EXPECT_VERSION: ${{ parameters.expectVersion }}
+      REJECT_VERSION: ${{ parameters.rejectVersion }}
+      EXPECT_SLOT: ${{ parameters.expectSlot }}

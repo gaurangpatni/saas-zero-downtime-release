@@ -1,0 +1,26 @@
+[project]
+name = "casewren"
+version = "1.5.0"
+description = "Demo subscription app for the zero-downtime release pattern"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+# S101: pytest uses assert. S608: SQL is built only from constant fragments
+# chosen by release flags; every value is a bound parameter.
+ignore = ["S608"]
+
+[tool.ruff.lint.isort]
+# Same import order whether Ruff runs from app/ or from the repository root.
+known-first-party = ["casewren", "conftest"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["S101", "S105", "S106"]
