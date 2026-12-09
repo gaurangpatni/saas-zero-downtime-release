@@ -1,0 +1,29 @@
+# Tool binaries installed by scripts/install-tools.sh
+.tools/
+
+# Reports and build outputs written by the scripts
+reports/
+dist/
+.pgdata/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Terraform (CI runs init -backend=false; state is local in the runbook)
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+tfplan
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
