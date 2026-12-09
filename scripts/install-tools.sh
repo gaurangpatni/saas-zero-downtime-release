@@ -49,7 +49,7 @@ install_terraform() {
     "$TERRAFORM_SHA256" "$TMP/terraform.zip"
   python3 -m zipfile -e "$TMP/terraform.zip" "$TMP/terraform-bin"
   install -m 0755 "$TMP/terraform-bin/terraform" "$TOOLS_BIN/terraform"
-  terraform version | head -n 1
+  terraform version | sed -n 1p
 }
 
 install_tflint() {
@@ -58,7 +58,7 @@ install_tflint() {
     "$TFLINT_SHA256" "$TMP/tflint.zip"
   python3 -m zipfile -e "$TMP/tflint.zip" "$TMP/tflint-bin"
   install -m 0755 "$TMP/tflint-bin/tflint" "$TOOLS_BIN/tflint"
-  tflint --version | head -n 1
+  tflint --version | sed -n 1p
 }
 
 install_actionlint() {
@@ -67,7 +67,7 @@ install_actionlint() {
     "$ACTIONLINT_SHA256" "$TMP/actionlint.tar.gz"
   tar -xzf "$TMP/actionlint.tar.gz" -C "$TMP" actionlint
   install -m 0755 "$TMP/actionlint" "$TOOLS_BIN/actionlint"
-  actionlint --version | head -n 1
+  actionlint --version | sed -n 1p
 }
 
 install_shellcheck() {
